@@ -615170,8 +615170,6 @@ self: {
       ];
       description = "Code shared across the code samples in the book \"Retrocomputing with Clash\"";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -615217,7 +615215,6 @@ self: {
       ];
       description = "High-level simulators from the book \"Retrocomputing with Clash\"";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
