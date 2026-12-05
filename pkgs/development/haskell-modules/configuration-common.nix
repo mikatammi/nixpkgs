@@ -2509,6 +2509,9 @@ with haskellLib;
   # 2026-12-05: Upper bounds on base < 4.20 and clash-prelude < 1.9 too strict
   ice40-prim = doJailbreak super.ice40-prim;
 
+  # 2026-12-05: Upper bound on clash-prelude < 1.1 too strict
+  risc-v = doJailbreak super.risc-v;
+
   # 2026-12-05: Unreleased Cabal >= 3.14 support from upstream; upper bound on Cabal < 3.9 too strict
   clashilator = lib.pipe super.clashilator [
     doJailbreak
