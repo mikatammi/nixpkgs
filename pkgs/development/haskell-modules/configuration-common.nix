@@ -491,6 +491,9 @@ with haskellLib;
   # https://github.com/int-e/QuickCheck-safe/issues/3
   QuickCheck-safe = doJailbreak super.QuickCheck-safe;
 
+  # 2026-12-05: Allow QuickCheck >= 2.16
+  quickcheck-string-random = doJailbreak super.quickcheck-string-random;
+
   # Work around -Werror failures until a more permanent solution is released
   # https://github.com/haskell-cryptography/HsOpenSSL/issues/88
   # https://github.com/haskell-cryptography/HsOpenSSL/issues/93
