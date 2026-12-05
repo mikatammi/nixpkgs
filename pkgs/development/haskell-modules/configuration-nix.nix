@@ -1029,6 +1029,9 @@ builtins.intersectAttrs super {
   # https://github.com/plow-technologies/servant-streaming/issues/12
   servant-streaming-server = dontCheck super.servant-streaming-server;
 
+  # Test suite needs pcre-heavy, whose pcre-light depends on pcre, which has been dropped from Nixpkgs
+  string-random = dontCheck super.string-random;
+
   reanimate = overrideCabal (drv: {
     buildTools = (drv.buildTools or [ ]) ++ [
       # needed for testsuite
