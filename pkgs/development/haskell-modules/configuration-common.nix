@@ -2508,6 +2508,9 @@ with haskellLib;
   # 2026-12-05: Upper bounds on base < 4.21 and clash-prelude < 1.9 too strict
   lion = doJailbreak super.lion;
 
+  # 2026-12-05: Upper bounds on base < 4.20 and clash-prelude < 1.9 too strict
+  ice40-prim = doJailbreak super.ice40-prim;
+
   # 2025-08-06: Upper bounds on containers <0.7 and hedgehog < 1.5 too strict.
   hermes-json = doJailbreak super.hermes-json;
 
