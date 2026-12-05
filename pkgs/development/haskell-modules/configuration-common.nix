@@ -2500,8 +2500,6 @@ with haskellLib;
   # has been resolved.
   lucid-htmx = doJailbreak super.lucid-htmx;
 
-  clash-prelude = dontCheck super.clash-prelude;
-
   # 2026-12-05: Upper bound on hedgehog < 1.6 too strict
   clash-protocols = doJailbreak super.clash-protocols;
 
