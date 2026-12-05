@@ -2505,6 +2505,9 @@ with haskellLib;
   # 2026-12-05: Upper bound on hedgehog < 1.6 too strict
   clash-protocols = doJailbreak super.clash-protocols;
 
+  # 2026-12-05: Upper bounds on base < 4.21 and clash-prelude < 1.9 too strict
+  lion = doJailbreak super.lion;
+
   # 2025-08-06: Upper bounds on containers <0.7 and hedgehog < 1.5 too strict.
   hermes-json = doJailbreak super.hermes-json;
 
