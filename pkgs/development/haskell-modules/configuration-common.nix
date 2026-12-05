@@ -2511,6 +2511,30 @@ with haskellLib;
   # 2026-12-05: Upper bounds on base < 4.20 and clash-prelude < 1.9 too strict
   ice40-prim = doJailbreak super.ice40-prim;
 
+  # 2026-12-05: Unreleased Cabal >= 3.14 support from upstream; upper bound on Cabal < 3.9 too strict
+  clashilator = lib.pipe super.clashilator [
+    doJailbreak
+    (appendPatches [
+      (fetchpatch {
+        name = "clashilator-cabal-compat-prep.patch";
+        url = "https://github.com/gergoerdi/clashilator/commit/b4c3f92c92323371459742910269fa83e64b4741.patch";
+        excludes = [ "package.yaml" ];
+        hash = "sha256-i40K75Fy7RW4jCcUjbdEvp9JAlyPkNVlv0D/ytWrFd0=";
+      })
+      (fetchpatch {
+        name = "clashilator-cabal-3.14.patch";
+        url = "https://github.com/gergoerdi/clashilator/commit/4c5537fa04638b6939bf8eb3fc7d4c540137da9d.patch";
+        hash = "sha256-sG07hsvkHGY4WnMFPE76aqwbsaK61BG8xJwkiB8xAAQ=";
+      })
+    ])
+    # The first patch adds directory to package.yaml, which isn't in the sdist
+    (overrideCabal (drv: {
+      prePatch = (drv.prePatch or "") + ''
+        substituteInPlace clashilator.cabal --replace-fail ", filepath" ", filepath, directory"
+      '';
+    }))
+  ];
+
   # 2025-08-06: Upper bounds on containers <0.7 and hedgehog < 1.5 too strict.
   hermes-json = doJailbreak super.hermes-json;
 
